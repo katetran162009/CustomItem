@@ -1,0 +1,52 @@
+# =====================================================================
+#  SimpleItemGenerator - Custom Item: "Cung Băng" (Ice Bow)
+#  Tệp: SimpleItemGenerator/items/bows.yml
+#
+#  Cách dùng trong game:
+#     /sig reload
+#     /sig give bows:ice-bow                 (tự nhận)
+#     /sig give bows:ice-bow <player>        (đưa cho người khác)
+#
+#  Hiệu ứng: Click chuột phải -> đóng băng TẤT CẢ block KHÔNG KHÍ
+#  trong một khối 5x5x5 ở phía trước mặt người chơi (cách 5 block).
+#  Chỉ block không khí (air) bị thay bằng băng (ice) -> không phá block có sẵn.
+#
+#  MẸO: Nếu muốn đóng băng quanh người chơi thay vì phía trước,
+#  hãy bỏ comment dòng "CÂU LỆNH QUANH NGƯỜI CHƠI" bên dưới
+#  và làm tương tự với dòng fill ở trên.
+# =====================================================================
+
+items:
+  ice-bow:
+    item:
+      material: BOW
+      name: '<aqua><bold>Cung Băng'
+      lore:
+      - '<gray>Mũi tên mang theo hơi lạnh của'
+      - '<gray>mùa đông vĩnh cửu...'
+      - ''
+      - '<yellow><bold>▶</bold></yellow> <white>Click chuột phải</white> để bắn băng'
+      - '<dark_green><bold>Vùng đóng băng:</bold></dark_green> <white>5x5x5</white> <gray>(phía trước mặt)</gray>'
+      - '<dark_green><bold>Cooldown:</bold></dark_green> <white>10 giây</white>'
+      # Enchant ẩn chỉ để tạo hiệu ứng phát sáng (glint), không hiện dòng chữ
+      enchantments:
+        minecraft:lure: 1
+      item-flags:
+      - HIDE_ENCHANTS
+    usage:
+    - predicate: '[button] right'
+      commands:
+      # Đóng băng 5x5x5 các block KHÔNG KHÍ, cách người chơi 5 block về phía trước
+      - '[console] execute as %player% at @s positioned ^ ^ ^5 run fill ~-2 ~-2 ~-2 ~2 ~2 ~2 minecraft:ice replace air'
+      # CÂU LỆNH QUANH NGƯỜI CHƠI (thay dòng trên bằng dòng này nếu muốn):
+      # - '[console] execute as %player% at @s run fill ~-2 ~-2 ~-2 ~2 ~2 ~2 minecraft:ice replace air'
+      # Hiệu ứng tuyết rơi tại vùng băng
+      - '[console] execute as %player% at @s positioned ^ ^ ^5 run particle minecraft:snowball ~ ~1 ~ 3 2 3 0 50'
+      - '[console] tellraw %player% %minimessage_<aqua><bold>❄ Cung Băng!</bold> <gray>Không khí phía trước đã bị đóng băng.</gray></aqua>%'
+      cooldown: 10s
+      cooldown-type: PER_PLAYER
+      on-cooldown:
+      - '[console] msg %player% Hãy chờ %time_s.1f% giây trước khi dùng Cung Băng tiếp.'
+      freezetime: 300
+      # false = vẫn bắn được mũi tên như cung thường (không hủy hành động)
+      cancel: false

@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "using": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{gun_bow_item:1b}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "gun_bow:fire"
+  }
+}

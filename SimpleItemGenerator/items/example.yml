@@ -1,0 +1,42 @@
+# =====================================================================
+#  SimpleItemGenerator - Custom Item: "Quả Táo Ma Thuật"
+#  Tệp: SimpleItemGenerator/items/example.yml
+#
+#  Cách dùng trong game:
+#     /sig reload
+#     /sig give example:magic-apple      (tự nhận)
+#     /sig give example:magic-apple <player>  (đưa cho người khác)
+#
+#  Ghi chú: "example" là namespace lấy từ tên tệp (items/example.yml).
+# =====================================================================
+
+items:
+  magic-apple:
+    item:
+      material: GOLDEN_APPLE
+      name: '<gold><bold>Quả Táo Ma Thuật'
+      lore:
+      - '<gray>Một quả táo chứa đầy năng lượng'
+      - '<gray>của thế giới huyền bí...'
+      - ''
+      - '<yellow><bold>▶</bold></yellow> <white>Click chuột phải</white> để sử dụng'
+      - '<dark_green><bold>Cooldown:</bold></dark_green> <white>30 giây</white>'
+      # Enchant ẩn để tạo hiệu ứng phát sáng (glint), không hiện dòng chữ
+      enchantments:
+        minecraft:lure: 1
+      item-flags:
+      - HIDE_ENCHANTS
+    usage:
+    - predicate: '[button] right'
+      commands:
+      - '[console] effect give %player% minecraft:speed 30 1'
+      - '[console] effect give %player% minecraft:regeneration 10 1'
+      - '[console] effect give %player% minecraft:jump_boost 30 1'
+      - '[console] tellraw %player% %minimessage_<green><bold>Bạn đã dùng Quả Táo Ma Thuật!</bold> <gray>Giờ bạn nhanh nhẹn hơn trong 30 giây.</gray></green>%'
+      consume: 1
+      cooldown: 30s
+      cooldown-type: PER_PLAYER
+      on-cooldown:
+      - '[console] msg %player% Hãy chờ %time_s.1f% giây trước khi dùng tiếp.'
+      freezetime: 500
+      cancel: true

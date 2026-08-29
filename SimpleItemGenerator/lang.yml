@@ -1,0 +1,107 @@
+give-item-successfully:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>Custom item <dark_green>%key%</dark_green>
+  was successfully given to <dark_green>%player%</dark_green>.</aqua>
+dropped-item:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>You didn't have enough space
+  in your inventory. So some items were dropped on the ground</aqua>
+invalid-command-syntax:
+- '<b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Invalid command syntax. Command
+  usage: <white>%usage%</white>.</red>'
+no-permission:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>You don't have %permission%
+  permission to use this command.</red>
+invalid-player:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Player <white>%player%</white>
+  wasn't found.</red>
+unknown-argument-error:
+- '<b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Unknown argument error: <white>%error%</white>!</red>'
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Please report this error there:</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red><white><click:open_url:'https://github.com/ValeraShimchuck/SimpleItemGenerator/issues'>https://github.com/ValeraShimchuck/SimpleItemGenerator/issues</click></white></red>
+invalid-integer-error:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Invalid integer <white>%number%</white>!
+  The number should be in between <white>%min%</white> and <white>%max%</white>.</red>
+slot-not-exist:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Slot <white>%slot%</white>
+  doesn't exist.</red>
+sig-usage:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua><gold>SimpleItemGenerator</gold>
+  info:</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>Plugin's version <white>%version%</white>.</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>To reload the configs use
+  <white><click:suggest_command:'/sig reload'>/sig reload</click></white>.</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>To give an item use <white><click:suggest_command:'/sig
+  give'>/sig give <key> [player]</click></white>.</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>If you've encountered an
+  error, or have a question</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>then <white><click:open_url:'https://discord.gg/ksXEuxCqdC'><hover:show_text:'<green>Click
+  to join our discord server</green>'><b>join</b></hover></click></white> our discord
+  server!</aqua>
+item-doesnt-exist:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Custom item <white>%key%</white>
+  doesn't exist.</red>
+reload-successfully:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>Configs were successfully
+  reloaded.</aqua>
+reload-unsuccessfully:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Configs weren't reloaded.
+  Check console.</red>
+invalid-item:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>This custom item is invalid.
+  Report this case to the server admins. Item key <white>%key%</white>.</red>
+sender-not-player:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Use <white>player</white>
+  argument to use this command. Or try execute it as a player</red>
+not-enough-items-sender:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Player <white>%player%</white>
+  doesn't have <white>%amount%</white> of item <white>%item%</white> in their inventory.</red>
+not-enough-items-receiver:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>You don't have <white>%amount%</white>
+  of item <white>[%item%</white><white>]</white>.</red>
+successfully-withdrew-sender:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>Successfully withdrew <white>%amount%</white>
+  of item <white>%item%</white> from <white>%player%</white>.</aqua>
+successfully-withdrew-receiver:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>Successfully withdrew <white>%amount%</white>
+  of item <white>[%item%</white><white>]</white> from your inventory.</aqua>
+creative-drop:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>You may experience weird behavior
+  when dropping a</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>custom item in creative mode.</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>If you want to test a plain
+  experience, please switch off</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>from creative mode.</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>Or disable event cancellation
+  of the item in config.yml</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>like this:</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>items:</red>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>  %key%:</red>
+- '<b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>    item: ... # your item
+  appearance</red>'
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>    usage:</red>
+- '<b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>    - predicate: [button]
+  drop</red>'
+- '<b><gold>SIG</gold></b><dark_gray>>></dark_gray> <red>      cancel: false</red>'
+admin-welcome:
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>You are running <gold><b>SimpleItemGenerator</b></gold>
+  version <white>%version%</white>.</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>If you have any issues or
+  questions</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>you can join our discord
+  server:</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua><white><u><click:open_url:'https://discord.gg/ksXEuxCqdC'>https://discord.gg/ksXEuxCqdC</click></u><white/></aqua>
+new-update-version:
+- '<b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>There is a new version available
+  out there: <white>%new_version%</white>.</aqua>'
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>Your current version is <white>%current_version%</white>.</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua>Download options(they are
+  clickable):</aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua><yellow><click:open_url:'https://www.spigotmc.org/resources/simpleitemgenerator-1-8-1-21-4-free.121339/'><hover:show_text:'Click
+  to open'>Spigot</hover></click></yellow></aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua><green><click:open_url:'https://modrinth.com/plugin/simpleitemgenerator'><hover:show_text:'Click
+  to open'>Modrith</hover></click></green></aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua><gold><click:open_url:'https://www.curseforge.com/minecraft/bukkit-plugins/simpleitemgenerator'><hover:show_text:'Click
+  to open'>Curse forge</hover></click></gold></aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua><aqua><click:open_url:'https://hangar.papermc.io/ValeraShimchuck/SimpleItemGenerator'><hover:show_text:'Click
+  to open'>Hangar</hover></click></aqua></aqua>
+- <b><gold>SIG</gold></b><dark_gray>>></dark_gray> <aqua><blue><click:open_url:'https://builtbybit.com/resources/simpleitemgenerator.57158/'><hover:show_text:'Click
+  to open'>BuiltByBit</hover></click></blue></aqua>

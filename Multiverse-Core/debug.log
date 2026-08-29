@@ -1,0 +1,22 @@
+2026-08-29 12:17:57 [INFO] [Multiverse-Core-Debug] Multiverse Debug ENABLED.
+2026-08-29 15:32:38 [INFO] [Multiverse-Core-Debug] Multiverse Debug ENABLED.
+2026-08-29 15:33:03 [INFO] [Multiverse-Core-Debug] Multiverse Debug ENABLED.
+2026-08-29 15:36:30 [INFO] [Multiverse-Core-Debug] Checking spawn safety for location: 162, 68, 238
+2026-08-29 15:36:30 [INFO] [Multiverse-Core-Debug] Location is safe.
+2026-08-29 15:36:30 [INFO] [Multiverse-Core-Debug] Adding mapping 'katetran' => 'katetran' to teleport queue
+2026-08-29 15:36:30 [INFO] [Multiverse-Core-Debug] Got teleport event for player 'katetran' with cause 'PLUGIN'
+2026-08-29 15:36:30 [INFO] [Multiverse-Core-Debug] Teleporter katetran is teleporting katetran from Location{world=CraftWorld{name=flat},x=-51.52213297279441,y=-60.0,z=138.37727754965323,pitch=20.850002,yaw=-14.672974} to Location{world=CraftWorld{name=lobby},x=162.5,y=68.0,z=238.5,pitch=0.0,yaw=-180.0}
+2026-08-29 15:36:30 [INFO] [Multiverse-Core-Debug] Teleport result: ResultGroup{isSuccess=true, results={Success{reason=NO_ENFORCE_WORLD_ACCESS}, Success{reason=NO_PLAYERLIMIT}, Success{reason=NOT_BLACKLISTED}, Success{reason=FREE_ENTRY}}}
+2026-08-29 15:36:30 [INFO] [Multiverse-Core-Debug] Teleported async katetran to Location{world=CraftWorld{name=lobby},x=162.5,y=68.0,z=238.5,pitch=0.0,yaw=-180.0}
+2026-08-29 15:36:31 [INFO] [Multiverse-Core-Debug] Handling gamemode and flight for player katetran in world 'lobby'
+2026-08-29 15:36:31 [INFO] [Multiverse-Core-Debug] Handling gamemode for player in world 'lobby': katetran, Changing to SURVIVAL
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Checking spawn safety for location: 0, -60, 0
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Location is safe.
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Adding mapping 'katetran' => 'katetran' to teleport queue
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Got teleport event for player 'katetran' with cause 'PLUGIN'
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Teleporter katetran is teleporting katetran from Location{world=CraftWorld{name=lobby},x=162.3470761246411,y=67.0,z=230.27112937532416,pitch=4.8000245,yaw=-162.44994} to Location{world=CraftWorld{name=flat},x=0.5,y=-60.0,z=0.5,pitch=0.0,yaw=0.0}
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Teleport result: ResultGroup{isSuccess=true, results={Success{reason=NO_ENFORCE_WORLD_ACCESS}, Success{reason=NO_PLAYERLIMIT}, Success{reason=NOT_BLACKLISTED}, Success{reason=FREE_ENTRY}}}
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Teleported async katetran to Location{world=CraftWorld{name=flat},x=0.5,y=-60.0,z=0.5,pitch=0.0,yaw=0.0}
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Handling gamemode and flight for player katetran in world 'flat'
+2026-08-29 15:36:44 [INFO] [Multiverse-Core-Debug] Handling gamemode for player in world 'flat': katetran, Changing to CREATIVE
+2026-08-29 15:40:19 [INFO] [Multiverse-Core-Debug] World load failure: Failure{reason=WORLD_FOLDER_INVALID}

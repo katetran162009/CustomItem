@@ -1,0 +1,116 @@
+# =====================================================================
+#  SimpleItemGenerator - Custom Item: "Gun Bow" (Súng Cung) - v3
+#  Tệp: SimpleItemGenerator/items/gun-bow.yml
+#
+#  Cách dùng trong game:
+#     /sig reload
+#     /sig give gun-bow:gun-bow          (tự nhận)
+#     /sig give gun-bow:gun-bow <player> (đưa cho người khác)
+#
+#  V3 ĐÃ SỬA THEO ĐÚNG ĐỀ XUẤT CỦA BẠN:
+#   ✔ THAY CUNG () BẰNG CARROT_ON_A_STICK -> item KHÔNG CÓ chức năng
+#     vanilla -> không còn hiện tượng "kéo cung", không bị SIG/Bow xung đột.
+#   ✔ KHÔNG còn tự động bắn khi nằm trong KHO:
+#     việc BẮN chỉ xảy ra khi NHẤN CHUỘT PHẢI ([button] right) -> bắt buộc
+#     phải cầm trên tay. Engine [time] chỉ DI CHUYỂN/VA CHẠM đạn (không bắn).
+#   ✔ Đạn di chuyển: engine [time] 1t (không gắn slot để tránh lỗi parse)
+#     teleport đạn thẳng theo hướng đã ghi lên Rotation của đạn:
+#     mỗi tick 2 x 2.5 block = 100 block/giây.
+#   ✔ Chống tự bắn chính mình: mọi check loại người bắn bằng
+#     name=!%player% + distance=..2 (đạn đã bay xa >=3.5 block trước khi check).
+#
+#  CƠ CHẾ:
+#   - Nhấn chuột phải = 1 viên. Nhấn liên tục (spam) = tối đa 5 viên/giây
+#     (cooldown 200 millis của SIG - số không hậu tố, KHÔNG dùng "ms").
+#   - Headshot (trúng đầu người chơi khác) = 20 HP (10 tim).
+#   - Trúng thân = 6 HP (3 tim). Trúng block = đạn vỡ.
+#
+#  GHÉP VỚI DATAPACK (khuyên dùng nếu muốn GIỮ CHUỘT = bắn liên tục 5/s):
+#   - Copy thư mục datapacks/gun_bow vào <world>/datapacks/ rồi:
+#       /datapack enable "file/gun_bow"   (hoặc /reload)
+#       /function gun_bow:give            -> nhận custom Gun Bow
+#   - Datapack dùng advancement minecraft:using_item + food(animation:none)
+#     nên GIỮ chuột phải là bắn liên tục 5 viên/s, KHÔNG có animation,
+#     item không bị mất. Yêu cầu server 1.21.2+.
+#
+#  YÊU CẦU: SIG 1.7.0+, Paper 1.19.4+ (lệnh /damage).
+#  Trong SimpleItemGenerator/config.yml để: item-update-period: 1t
+#
+#  CHỈNH NHANH:
+#   - Tốc độ: sửa 2.5 -> 5.0 ở 4 dòng "tp @s ^ ^ ^2.5" (= 200 block/s)
+#   - Headshot: 20.0 | Thân: 6.0 | Nhịp bắn: cooldown 200 -> 100 (10/s)
+# =====================================================================
+
+items:
+  gun-bow:
+    item:
+      material: CARROT_ON_A_STICK
+      name: '<dark_red><bold>🔫 Gun Bow'
+      lore:
+      - '<gray>Súng cung cải tiến - không còn cơ chế kéo cung.'
+      - ''
+      - '<yellow><bold>▶</bold></yellow> <white>Nhấn chuột phải</white> để bắn'
+      - '<gold><bold>Tốc độ đạn:</bold></gold> <white>100 block/giây</white> <gray>(thẳng)</gray>'
+      - '<gold><bold>Giới hạn:</bold></gold> <white>5 viên/giây</white> <gray>(spam chuột)</gray>'
+      - '<red><bold>💀 Headshot:</bold></red> <white>20 HP</white> <gray>|</gray> <white>Thân: 6 HP</white>'
+      enchantments:
+        minecraft:lure: 1
+      item-flags:
+      - HIDE_ENCHANTS
+      unbreakable: true
+    usage:
+    # =============================================================
+    # 1) BẮN: nhấn chuột phải (bắt buộc cầm trên tay) = 1 viên
+    #    cooldown 200 (millis) -> spam tối đa 5 viên/giây
+    # =============================================================
+    - predicate: '[button] right'
+      commands:
+      # Triệu hồi đạn chính xác tại tầm mắt, cách 1 block phía trước
+      - '[console] execute as %player% at @s anchored eyes positioned ^ ^ ^1 run summon minecraft:arrow ~ ~ ~ {Motion:[0.0,0.0,0.0],NoGravity:1b,Pickup:0b,Tags:["gun_bullet"]}'
+      # Ghi hướng nhìn của người chơi vào đạn (Rotation) -> đạn bay thẳng nơi ngắm
+      - '[console] execute as %player% at @s anchored eyes positioned ^ ^ ^1 run data modify entity @e[type=minecraft:arrow,tag=gun_bullet,distance=..3,limit=1,sort=nearest] Rotation set from entity %player% Rotation'
+      # Âm thanh + khói đầu nòng
+      - '[console] execute as %player% at @s run playsound minecraft:entity.arrow.shoot hostile %player% ~ ~ ~ 1 1.6'
+      - '[console] execute as %player% at @s run particle minecraft:smoke ~ ~1.2 ~ 0.15 0.15 0.15 0.02 5'
+      cooldown: 200
+      cooldown-type: PER_PLAYER
+      cancel: true
+
+    # =============================================================
+    # 2) ENGINE ĐẠN: chạy MỖI TICK (không phụ thuộc slot - tránh lỗi parse).
+    #    KHÔNG bắn gì cả - chỉ di chuyển + kiểm tra va chạm của đạn
+    #    đã tồn tại (tag gun_bullet). Nên yên tâm khi cung nằm trong kho.
+    # =============================================================
+    - predicate: '[time] 1t'
+      commands:
+      # ---- BƯỚC 1: đạn tiến 2.5 block về phía trước ----
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet] at @s run tp @s ^ ^ ^2.5'
+      # Trúng block đặc -> vỡ đạn
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet] at @s unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air unless block ~ ~ ~ minecraft:void_air run kill @s'
+      # HEADSHOT: chạm người chơi (khác người bắn) nhưng 0.7 block phía trên không còn ai
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet] at @s if entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] positioned ~ ~0.7 ~ unless entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] run tag @s add gun_headshot'
+      # Damage headshot: 20 HP
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_headshot] at @s run damage @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] 20.0 minecraft:arrow by @s'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_headshot] run kill @s'
+      # THÂN: chạm người chơi và 0.7 block phía trên vẫn còn ai -> trúng thân
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=!gun_headshot] at @s if entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] positioned ~ ~0.7 ~ if entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] run tag @s add gun_body'
+      # Damage thân: 6 HP
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_body] at @s run damage @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] 6.0 minecraft:arrow by @s'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_body] run kill @s'
+
+      # ---- BƯỚC 2: đạn tiến thêm 2.5 block (mỗi tick tổng 5 block = 100 b/s) ----
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet] at @s run tp @s ^ ^ ^2.5'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet] at @s unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air unless block ~ ~ ~ minecraft:void_air run kill @s'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet] at @s if entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] positioned ~ ~0.7 ~ unless entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] run tag @s add gun_headshot'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_headshot] at @s run damage @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] 20.0 minecraft:arrow by @s'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_headshot] run kill @s'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=!gun_headshot] at @s if entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] positioned ~ ~0.7 ~ if entity @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] run tag @s add gun_body'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_body] at @s run damage @p[name=!%player%,distance=..2,dx=0,dy=0,dz=0] 6.0 minecraft:arrow by @s'
+      - '[console] execute as @e[type=minecraft:arrow,tag=gun_bullet,tag=gun_body] run kill @s'
+
+    # =============================================================
+    # 3) DỌN DẸP: mỗi 10 giây xóa toàn bộ đạn còn sót lại
+    # =============================================================
+    - predicate: '[time] 200t'
+      commands:
+      - '[console] kill @e[type=minecraft:arrow,tag=gun_bullet]'
